@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import include, path
 
 from main.views import (
     show_main, 
@@ -54,4 +54,5 @@ urlpatterns = [
     path("contacts/<int:pk>/edit/", contact_edit, name="contact_edit"),
     path("contacts/<int:pk>/row/", contact_row, name="contact_row"),
     path("contacts/<int:pk>/update/", contact_update, name="contact_update"),
+    path("api/v1/", include("main.api_urls")),
 ]

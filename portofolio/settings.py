@@ -31,7 +31,7 @@ SECRET_KEY = 'django-insecure-j_m-!39op$r1cym*xn&7v+so0v5j(x^#ogi%i7or(pvkas(k^x
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "yohana-louisa-myportofolio.pws.cs.ui.ac.id",]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "10.0.2.2", "yohana-louisa-myportofolio.pws.cs.ui.ac.id",]
 
 CSRF_TRUSTED_ORIGINS = ["https://yohana-louisa-myportofolio.pws.cs.ui.ac.id"]
 
@@ -44,21 +44,30 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'main',
+    'corsheaders',
     'rest_framework',
+    'rest_framework.authtoken',
+    'main',
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
+    'django.middleware.common.CommonMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ]
+}
 ROOT_URLCONF = 'portofolio.urls'
 
 TEMPLATES = [
@@ -84,6 +93,7 @@ WSGI_APPLICATION = 'portofolio.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 # Database configuration
+CORS_ALLOW_ALL_ORIGINS = True
 if PRODUCTION:
     DATABASES = {
         'default': {

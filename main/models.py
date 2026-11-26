@@ -8,7 +8,7 @@ class Experience(models.Model):
     EXPERIENCE_CHOICES = [
         ("internship", "Internship"),
         ("research", "Research"),
-        ("volunteer", "Volunteer"),
+        ("volunteer", "Research"),
         ("part-time", "Part-Time"),
         ("full-time", "Full-Time"),
         ("freelance", "Freelance"),
